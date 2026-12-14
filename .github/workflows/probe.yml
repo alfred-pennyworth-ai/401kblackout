@@ -9,9 +9,5 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          UA='401kblackout data site (https://github.com/alfred-pennyworth-ai/401kblackout; 262085742+alfred-pennyworth-ai@users.noreply.github.com)'
-          for u in 'https://efts.sec.gov/LATEST/search-index?q=%22blackout%22&forms=8-K&dateRange=custom&startdt=2026-12-01&enddt=2026-12-14' 'https://www.sec.gov/files/company_tickers.json' 'https://www.principal.com/service-update' 'https://www.courtlistener.com/feed/search/?q=Principal&type=r'; do
-            curl -s -o out.txt -w "%{http_code} %{size_download} $u
-" -A "$UA" "$u"; head -c 300 out.txt; echo; sleep 1
-          done
+      - uses: actions/checkout@v7
+      - run: bash probe.sh
